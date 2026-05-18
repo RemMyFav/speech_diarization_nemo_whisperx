@@ -1,0 +1,8 @@
+gcs_shared_bucket: "ttsfinetuning"
+gcs_shared_bucket_path: "Diarize-nemo/pipeline_shared"
+project_id: "core-dev-435517"
+location: "us-central1"
+whisperx_endpoint_id: "3638137741264289792"
+diarization_endpoint_id: "3554821148157935616"
+dedicated_whisperx_dns: "3638137741264289792.us-central1-828334168221.prediction.vertexai.goog"
+dedicated_nemo_dns: "3554821148157935616.us-central1-828334168221.prediction.vertexai.goog"

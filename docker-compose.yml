@@ -1,0 +1,48 @@
+
+services:
+  api_gateway:
+    container_name: api_gateway
+    build:
+      context: ./api_gateway
+      dockerfile: Dockerfile
+    ports:
+      - 8070:8000
+    volumes:
+      - ./common:/shared  # Mount common folder
+    depends_on:
+      - transcription
+      - diarization
+
+  transcription:
+    container_name: transcription
+    build:
+      context: ./transcription_whisperx
+      dockerfile: Dockerfile
+    ports:
+      - 8071:8000
+    volumes:
+      - ./common:/shared  # Mount common folder
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+
+    
+  diarization:
+    container_name: diarization
+    build:
+      context: ./diarization_nemo
+      dockerfile: Dockerfile
+    ports:
+      - 8072:8000  # Different external port from transcription
+    volumes:
+      - ./common:/shared  # Mount common folder
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+  
+volumes:
+  shared-temp:

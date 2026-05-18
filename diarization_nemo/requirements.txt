@@ -1,0 +1,12 @@
+torch==2.7.1
+torchaudio==2.7.1
+nemo-toolkit[all]==2.3.2
+fastapi==0.116.0
+uvicorn==0.35.0
+pydantic==2.11.7
+numba==0.61.0
+# numpy==1.26.4
+nltk==3.9.1
+wget==3.2
+omegaconf==2.3.0
+google-cloud-storage==3.2.0

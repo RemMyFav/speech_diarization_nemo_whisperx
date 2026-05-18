@@ -1,0 +1,14 @@
+[build-system]
+requires=["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diarize_nemo"
+requires-python = ">=3.10"
+version = "0.0.1"
+dependencies = [
+    "fastapi",
+]
+
+[tool.setuptools.packages.find]
+where=["."]
